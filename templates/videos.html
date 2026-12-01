@@ -531,7 +531,7 @@
                 const embedUrl = v.embed_url || v.youtube_url;
 
                 card.innerHTML = `
-                    <div class="card-thumbnail" onclick="openVideoModal('${v.title.replace(/'/g, "\\'")}', '${embedUrl}')">
+                    <div class="card-thumbnail" onclick="openVideoModal(${v.id}, '${v.title.replace(/'/g, "\\'")}', '${embedUrl}')">
                         <span class="lang-tag">${v.language}</span>
                         ${thumbUrl ? `<img src="${thumbUrl}" alt="${v.title}">` : ''}
                         <div class="play-overlay">
@@ -544,7 +544,7 @@
                         <h3 class="card-title">${v.title}</h3>
                         <p class="card-desc">${v.description || 'Watch step-by-step video lesson in Telugu.'}</p>
                         <div class="card-footer">
-                            <button class="watch-btn" onclick="openVideoModal('${v.title.replace(/'/g, "\\'")}', '${embedUrl}')">
+                            <button class="watch-btn" onclick="openVideoModal(${v.id}, '${v.title.replace(/'/g, "\\'")}', '${embedUrl}')">
                                 <i class="fas fa-play-circle"></i> Watch Video
                             </button>
                             <a href="${v.youtube_url}" target="_blank" style="color:var(--text-dim); font-size:0.82rem; text-decoration:none; font-weight:600;" title="Open in YouTube">
@@ -557,7 +557,10 @@
             });
         }
 
-        function openVideoModal(title, embedUrl) {
+        function openVideoModal(videoId, title, embedUrl) {
+            if (videoId) {
+                fetch(`/api/videos/${videoId}/play`, { method: 'POST', keepalive: true }).catch(() => {});
+            }
             document.getElementById('modalVideoTitle').innerText = title;
             const autoEmbed = embedUrl.includes('?') ? `${embedUrl}&autoplay=1` : `${embedUrl}?autoplay=1`;
             document.getElementById('modalIframe').src = autoEmbed;

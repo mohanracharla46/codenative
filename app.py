@@ -655,6 +655,7 @@ def init_db():
             description TEXT,
             topic_slug TEXT,
             order_index INTEGER DEFAULT 0,
+            play_count INTEGER DEFAULT 0,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     ''' if is_pg else '''
@@ -666,6 +667,7 @@ def init_db():
             description TEXT,
             topic_slug TEXT,
             order_index INTEGER DEFAULT 0,
+            play_count INTEGER DEFAULT 0,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     '''
@@ -2552,7 +2554,7 @@ async def export_users(request: Request):
 
 
 def ensure_videos_table(conn):
-    """Ensure videos table exists in DB (creates automatically if missing)."""
+    """Ensure videos table and play_count column exist in DB."""
     try:
         is_pg = hasattr(conn, 'cursor_factory')
         create_sql = '''
@@ -2564,6 +2566,7 @@ def ensure_videos_table(conn):
                 description TEXT,
                 topic_slug TEXT,
                 order_index INTEGER DEFAULT 0,
+                play_count INTEGER DEFAULT 0,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         ''' if is_pg else '''
@@ -2575,10 +2578,17 @@ def ensure_videos_table(conn):
                 description TEXT,
                 topic_slug TEXT,
                 order_index INTEGER DEFAULT 0,
+                play_count INTEGER DEFAULT 0,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         '''
         execute_query(conn, create_sql)
+        if is_pg:
+            execute_query(conn, "ALTER TABLE videos ADD COLUMN IF NOT EXISTS play_count INTEGER DEFAULT 0")
+        else:
+            cols = [r[1] for r in execute_query(conn, "PRAGMA table_info(videos)").fetchall()]
+            if "play_count" not in cols:
+                execute_query(conn, "ALTER TABLE videos ADD COLUMN play_count INTEGER DEFAULT 0")
         conn.commit()
     except Exception as e:
         print(f"Error ensuring videos table: {e}")
@@ -2719,7 +2729,9 @@ async def admin_dashboard(request: Request):
             vd['youtube_id'] = extract_youtube_id(vd.get('youtube_url', ''))
             vd['embed_url'] = format_youtube_embed(vd.get('youtube_url', ''))
             vd['thumbnail_url'] = f"https://img.youtube.com/vi/{vd['youtube_id']}/mqdefault.jpg" if vd['youtube_id'] else ""
+            vd['play_count'] = vd.get('play_count') or 0
             processed_videos.append(vd)
+        total_video_plays = sum(v['play_count'] for v in processed_videos)
 
         release_db_connection(conn2)
         return _render(request, "admin/dashboard.html", dict(
@@ -2735,7 +2747,8 @@ async def admin_dashboard(request: Request):
             submissions=_jsonify_dates(processed_subs),
             doubts=_jsonify_dates([dict(d) for d in doubts_list]),
             pending_doubts_count=pending_doubts_count,
-            videos=_jsonify_dates(processed_videos)
+            videos=_jsonify_dates(processed_videos),
+            total_video_plays=total_video_plays
         ))
     except Exception as e:
         import traceback
@@ -2773,6 +2786,21 @@ async def get_videos(request: Request, lang: Optional[str] = None):
 async def get_videos_by_language(language: str, request: Request):
     """Public endpoint to fetch videos for a specific programming language."""
     return await get_videos(request, lang=language)
+
+
+@app.post("/api/videos/{video_id}/play")
+async def track_video_play(video_id: int, request: Request):
+    """Increment play_count when a user plays a video."""
+    conn = get_db_connection()
+    try:
+        ensure_videos_table(conn)
+        execute_query(conn, "UPDATE videos SET play_count = COALESCE(play_count, 0) + 1 WHERE id = ?", (video_id,))
+        conn.commit()
+        return JSONResponse({"status": "success"})
+    except Exception as e:
+        return JSONResponse({"status": "error", "message": str(e)}, status_code=500)
+    finally:
+        release_db_connection(conn)
 
 
 @app.post("/api/admin/videos")

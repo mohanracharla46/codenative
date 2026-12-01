@@ -115,6 +115,13 @@
                         <div>{{ analytics.wau }}</div>
                     </div>
                 </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;"><i class="fas fa-play-circle"></i></div>
+                    <div class="stat-info">
+                        <p>Video Plays</p>
+                        <div>{{ total_video_plays }}</div>
+                    </div>
+                </div>
             </div>
             
             <div class="analytics-row">
@@ -1074,6 +1081,7 @@
                                 <th>Language</th>
                                 <th>Title</th>
                                 <th>YouTube Link</th>
+                                <th>Plays</th>
                                 <th>Order</th>
                                 <th>Actions</th>
                             </tr>
@@ -1106,6 +1114,11 @@
                                         <i class="fab fa-youtube" style="color:#ef4444;"></i> Watch Link <i class="fas fa-external-link-alt" style="font-size:0.65rem;"></i>
                                     </a>
                                 </td>
+                                <td>
+                                    <span class="badge" style="background:rgba(16,185,129,0.15); color:#34d399; font-weight:700;">
+                                        <i class="fas fa-play" style="font-size:0.7rem; margin-right:4px;"></i>{{ v.play_count or 0 }}
+                                    </span>
+                                </td>
                                 <td><span class="order-badge">{{ v.order_index }}</span></td>
                                 <td>
                                     <div style="display:flex; gap:0.5rem;">
@@ -1126,7 +1139,7 @@
                             </tr>
                             {% endfor %}
                             {% if not videos %}
-                            <tr id="no-videos-row"><td colspan="7" class="empty-row"><i class="fas fa-video" style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3;display:block;"></i>No videos uploaded yet. Click "Upload / Add Video" to add your first YouTube video!</td></tr>
+                            <tr id="no-videos-row"><td colspan="8" class="empty-row"><i class="fas fa-video" style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3;display:block;"></i>No videos uploaded yet. Click "Upload / Add Video" to add your first YouTube video!</td></tr>
                             {% endif %}
                         </tbody>
                     </table>
