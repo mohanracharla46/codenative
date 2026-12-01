@@ -1,15 +1,11 @@
-<!-- Monetag Banner & Vignette Ads -->
-<script src="https://nap5k.com/tag.min.js" data-zone="11852275" async data-cfasync="false"></script>
-<script src="https://n6wxm.com/vignette.min.js" data-zone="11852287" async data-cfasync="false"></script>
-<meta name="google-adsense-account" content="ca-pub-1268674050644687">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1268674050644687" crossorigin="anonymous"></script>
+<!-- Ads paused: Monetag Banner, Vignette & Google AdSense disabled -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
   (function() {
-    function loadAnalyticsAndAds() {
+    function loadAnalytics() {
       if (window._analyticsLoaded) return;
       window._analyticsLoaded = true;
 
@@ -19,25 +15,18 @@
       gtagScript.src = "https://www.googletagmanager.com/gtag/js?id={{ ga_id }}";
       document.head.appendChild(gtagScript);
       gtag('config', '{{ ga_id }}');
-
-      // Load AdSense dynamically
-      var adsScript = document.createElement('script');
-      adsScript.async = true;
-      adsScript.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1268674050644687";
-      adsScript.crossOrigin = "anonymous";
-      document.head.appendChild(adsScript);
     }
 
     if (window.requestIdleCallback) {
-      window.requestIdleCallback(loadAnalyticsAndAds, { timeout: 4500 });
+      window.requestIdleCallback(loadAnalytics, { timeout: 4500 });
     } else if (document.readyState === 'complete') {
-      setTimeout(loadAnalyticsAndAds, 3500);
+      setTimeout(loadAnalytics, 3500);
     } else {
-      window.addEventListener('load', function() { setTimeout(loadAnalyticsAndAds, 3500); }, { passive: true });
+      window.addEventListener('load', function() { setTimeout(loadAnalytics, 3500); }, { passive: true });
     }
 
     ['click', 'keydown'].forEach(function(ev) {
-      window.addEventListener(ev, loadAnalyticsAndAds, { passive: true, once: true });
+      window.addEventListener(ev, loadAnalytics, { passive: true, once: true });
     });
   })();
 </script>

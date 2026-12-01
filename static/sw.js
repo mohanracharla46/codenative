@@ -1,6 +1,5 @@
-self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 11813860
-};
-self.lary = "";
-importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw');
+// Ads paused: unregister any previously installed ad service worker
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', () => {
+    self.registration.unregister();
+});
