@@ -2790,7 +2790,9 @@ async def get_videos_by_language(language: str, request: Request):
 
 @app.post("/api/videos/{video_id}/play")
 async def track_video_play(video_id: int, request: Request):
-    """Increment play_count when a user plays a video."""
+    """Increment play_count when an authenticated user plays a video."""
+    if 'user_id' not in request.session:
+        return JSONResponse({"status": "error", "message": "Login required"}, status_code=401)
     conn = get_db_connection()
     try:
         ensure_videos_table(conn)
