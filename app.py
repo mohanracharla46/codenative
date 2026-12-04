@@ -2053,6 +2053,25 @@ async def index(request: Request):
     else:
         counts = _homepage_counts_cache
 
+    home_videos = []
+    v_conn = get_db_connection()
+    try:
+        ensure_videos_table(v_conn)
+        v_rows = execute_query(
+            v_conn,
+            "SELECT * FROM videos WHERE LOWER(language) = 'python' ORDER BY order_index ASC, id DESC LIMIT 3"
+        ).fetchall()
+        for r in v_rows:
+            vd = dict(r)
+            vd['youtube_id'] = extract_youtube_id(vd.get('youtube_url', ''))
+            vd['embed_url'] = format_youtube_embed(vd.get('youtube_url', ''))
+            vd['thumbnail_url'] = f"https://img.youtube.com/vi/{vd['youtube_id']}/mqdefault.jpg" if vd['youtube_id'] else ""
+            home_videos.append(vd)
+    except Exception as e:
+        print(f"Error querying homepage videos: {e}")
+    finally:
+        release_db_connection(v_conn)
+
     reviews = [
         {"name": "Sagar",           "rating": 5, "message": "Great platform for learning coding in Telugu! Clear tutorials, interactive compiler, and covers all major languages. Highly recommended for beginners!", "role": "Independent Scholar",             "date": "2026-05-05", "initial": "S"},
         {"name": "Kanna Vemula",    "rating": 5, "message": "I like the interface and it's good platform to learn java or any other language from scratch in Telugu! 😊",                                            "role": "Sree Chaitanya Institute of Tech", "date": "2026-05-04", "initial": "K"},
@@ -2068,7 +2087,7 @@ async def index(request: Request):
         {"name": "Tutorial User",   "rating": 5, "message": "Ui is Good, Easy understanding content. Very helpful for beginners.",                                                                                 "role": "Independent Scholar",             "date": "2026-04-26", "initial": "T"},
         {"name": "Sri Harshitha K", "rating": 5, "message": "Your website is really impressive and beginner-friendly, especially because you are teaching programming in Telugu, which makes learning much easier and more comfortable for Telugu learners.", "role": "Woxsen University", "date": "2026-05-19", "initial": "S"},
     ]
-    return _render(request, "index.html", dict(logout_message=logout_msg, course_counts=counts, reviews=reviews))
+    return _render(request, "index.html", dict(logout_message=logout_msg, course_counts=counts, reviews=reviews, home_videos=home_videos))
 
 
 @app.get("/robots.txt", response_class=Response)

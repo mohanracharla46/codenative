@@ -865,6 +865,286 @@
                 font-size: 12px;
             }
         }
+
+        /* Homepage Python Videos Section */
+        .home-videos-section {
+            padding: 60px 0 30px;
+        }
+
+        .home-videos-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .home-videos-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main, #0f172a);
+            margin: 0 0 10px;
+        }
+
+        .home-videos-header p {
+            font-size: 1rem;
+            color: var(--text-muted, #64748b);
+            margin: 0;
+        }
+
+        .home-video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .home-video-card {
+            background: var(--bg-card, #ffffff);
+            border: 1px solid var(--glass-border, #e2e8f0);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .home-video-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.35);
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.14);
+        }
+
+        .home-video-card .card-thumbnail {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #0f172a;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .home-video-card .card-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .home-video-card:hover .card-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .home-video-card .play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .home-video-card:hover .play-overlay {
+            background: rgba(15, 23, 42, 0.15);
+        }
+
+        .home-video-card .play-btn-circle {
+            width: 58px;
+            height: 58px;
+            background: #6366f1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+            transition: all 0.3s ease;
+            padding-left: 4px;
+        }
+
+        .home-video-card:hover .play-btn-circle {
+            transform: scale(1.12);
+            background: #ef4444;
+            box-shadow: 0 12px 30px rgba(239, 68, 68, 0.5);
+        }
+
+        .home-video-card .lang-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            color: #6366f1;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            z-index: 2;
+        }
+
+        .home-video-card .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .home-video-card .card-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-main, #0f172a);
+            margin: 0 0 8px;
+            line-height: 1.4;
+        }
+
+        .home-video-card .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted, #64748b);
+            line-height: 1.5;
+            margin: 0 0 18px;
+            flex: 1;
+        }
+
+        .home-video-card .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            padding-top: 14px;
+            margin-top: auto;
+        }
+
+        .home-video-card .watch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .home-video-card .watch-btn:hover {
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .home-learn-python-wrap {
+            text-align: center;
+            margin-top: 34px;
+        }
+
+        .home-learn-python-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .home-learn-python-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(99, 102, 241, 0.42);
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+        }
+
+        .home-video-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .home-video-modal-content {
+            width: 100%;
+            max-width: 960px;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .home-modal-header-bar {
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .home-modal-player-wrapper {
+            position: relative;
+            padding-top: 56.25%;
+            background: #000;
+        }
+
+        .home-modal-player-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .home-close-modal-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #475569;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .home-close-modal-btn:hover {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        @media (max-width: 992px) {
+            .home-video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .home-video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -1140,6 +1420,49 @@
     </div>
 
     <div class="container">
+        {% if home_videos %}
+        <section class="home-videos-section" id="home-videos">
+            <div class="home-videos-header">
+                <h2>Learn Python with Telugu Video Tutorials</h2>
+                <p>Watch step-by-step Python lessons in Telugu and start coding today.</p>
+            </div>
+            <div class="home-video-grid">
+                {% for v in home_videos %}
+                <div class="home-video-card">
+                    <div class="card-thumbnail" onclick='openHomeVideoModal({{ v.id }}, {{ v.title|tojson }}, {{ (v.embed_url or v.youtube_url)|tojson }})'>
+                        <span class="lang-tag">{{ v.language }}</span>
+                        {% if v.thumbnail_url %}
+                        <img src="{{ v.thumbnail_url }}" alt="{{ v.title }}" loading="lazy">
+                        {% endif %}
+                        <div class="play-overlay">
+                            <div class="play-btn-circle">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">{{ v.title }}</h3>
+                        <p class="card-desc">{{ v.description or 'Watch step-by-step video lesson in Telugu.' }}</p>
+                        <div class="card-footer">
+                            <button type="button" class="watch-btn" onclick='openHomeVideoModal({{ v.id }}, {{ v.title|tojson }}, {{ (v.embed_url or v.youtube_url)|tojson }})'>
+                                <i class="fas fa-play-circle"></i> Watch Video
+                            </button>
+                            <a href="{{ v.youtube_url }}" target="_blank" onclick="if (!homeIsLoggedIn) { event.preventDefault(); openHomeLoginPrompt(); }" style="color: var(--text-muted, #64748b); font-size: 0.82rem; text-decoration: none; font-weight: 600;" title="Open in YouTube">
+                                <i class="fab fa-youtube" style="color: #ef4444;"></i> YouTube
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="home-learn-python-wrap">
+                <a href="/videos.html?lang=python" class="home-learn-python-btn">
+                    <i class="fab fa-python"></i> Learn Python <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+        {% endif %}
+
         <section class="c-container" id="c-course">
             <div class="c-left-section reveal-left">
                 <h2 class="c-head">C Programming in Telugu</h2>
@@ -1856,6 +2179,72 @@
                 window.addEventListener(ev, loadFloatingWidgets, { passive: true, once: true });
             });
         })();
+    </script>
+    <!-- Homepage Video Theater Modal -->
+    <div id="homeVideoModal" class="home-video-modal">
+        <div class="home-video-modal-content">
+            <div class="home-modal-header-bar">
+                <h3 id="homeModalVideoTitle" style="margin: 0; font-size: 1.2rem; font-weight: 800; color: #0f172a;">Video Tutorial</h3>
+                <button type="button" class="home-close-modal-btn" onclick="closeHomeVideoModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="home-modal-player-wrapper">
+                <iframe id="homeModalIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Homepage Login Required Modal -->
+    <div id="homeLoginPromptModal" class="home-video-modal" style="z-index: 2100;">
+        <div class="home-video-modal-content" style="max-width: 440px; padding: 32px 28px; text-align: center;">
+            <button type="button" class="home-close-modal-btn" onclick="closeHomeLoginPrompt()" style="position: absolute; top: 16px; right: 16px;"><i class="fas fa-times"></i></button>
+            <div style="width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: rgba(99, 102, 241, 0.12); color: #6366f1; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3 style="margin: 0 0 8px; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Sign In Required</h3>
+            <p style="margin: 0 0 24px; color: #64748b; font-size: 0.95rem; line-height: 1.5;">Please sign in to your Code Native account to watch this video tutorial.</p>
+            <div style="display: flex; gap: 12px; justify-content: center;">
+                <button type="button" onclick="closeHomeLoginPrompt()" style="padding: 10px 20px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; font-weight: 600; cursor: pointer;">Cancel</button>
+                <a href="/signin.html?next=%2F" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #4f46e5); color: #ffffff; font-weight: 700;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const homeIsLoggedIn = {{ 'true' if session.get('user_id') else 'false' }};
+
+        function openHomeLoginPrompt() {
+            document.getElementById('homeLoginPromptModal').style.display = 'flex';
+        }
+
+        function closeHomeLoginPrompt() {
+            document.getElementById('homeLoginPromptModal').style.display = 'none';
+        }
+
+        function openHomeVideoModal(videoId, title, embedUrl) {
+            if (!homeIsLoggedIn) {
+                openHomeLoginPrompt();
+                return;
+            }
+            if (videoId) {
+                fetch(`/api/videos/${videoId}/play`, { method: 'POST', keepalive: true }).catch(() => {});
+            }
+            document.getElementById('homeModalVideoTitle').innerText = title;
+            const autoEmbed = embedUrl.includes('?') ? `${embedUrl}&autoplay=1` : `${embedUrl}?autoplay=1`;
+            document.getElementById('homeModalIframe').src = autoEmbed;
+            document.getElementById('homeVideoModal').style.display = 'flex';
+        }
+
+        function closeHomeVideoModal() {
+            document.getElementById('homeVideoModal').style.display = 'none';
+            document.getElementById('homeModalIframe').src = '';
+        }
+
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('homeVideoModal')) closeHomeVideoModal();
+            if (e.target === document.getElementById('homeLoginPromptModal')) closeHomeLoginPrompt();
+        });
     </script>
     <script src="/static/chatbot.min.js?v=2" defer></script>
 </body>
